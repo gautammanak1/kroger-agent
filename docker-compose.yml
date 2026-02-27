@@ -1,0 +1,12 @@
+services:
+  kroger-agent:
+    build: .
+    container_name: kroger-agent
+    restart: unless-stopped
+    ports:
+      - "8009:8009"   # Agent mailbox
+      - "8008:8008"   # OAuth callback
+    env_file:
+      - .env
+    environment:
+      - KROGER_REDIRECT_URI=${KROGER_REDIRECT_URI:-http://35.246.66.194:8008/callback}
