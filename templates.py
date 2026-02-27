@@ -47,44 +47,9 @@ OAUTH_SUCCESS = """<!DOCTYPE html>
             if (chatLink) {
                 chatLink.href = chatUrl;
             }
-
-            function redirectToChat() {
+            setTimeout(function () {
                 window.location.href = chatUrl;
-            }
-
-            function hardCloseWindow() {
-                // Browser-specific close attempts; some browsers only allow close for script-opened tabs.
-                try { window.close(); } catch (e) {}
-                try { window.open("", "_self"); } catch (e) {}
-                try { window.close(); } catch (e) {}
-                try { window.location.replace("about:blank"); } catch (e) {}
-                try { window.close(); } catch (e) {}
-            }
-
-            try {
-                if (window.opener && !window.opener.closed) {
-                    try {
-                        window.opener.location.href = chatUrl;
-                    } catch (e) {}
-                    hardCloseWindow();
-                    setTimeout(function () {
-                        hardCloseWindow();
-                    }, 200);
-                    setTimeout(function () {
-                        hardCloseWindow();
-                    }, 800);
-                    return;
-                }
-            } catch (e) {}
-
-            try {
-                var chatBase = new URL(chatUrl).origin + "/chat/";
-                if (document.referrer && document.referrer.indexOf(chatBase) === 0) {
-                    window.location.href = document.referrer;
-                    return;
-                }
-            } catch (e) {}
-            redirectToChat();
+            }, 300);
         })();
     </script>
 </body>
